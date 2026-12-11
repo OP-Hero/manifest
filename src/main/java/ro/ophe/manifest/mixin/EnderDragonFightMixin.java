@@ -6,6 +6,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.entity.boss.dragon.EnderDragonFight;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import ro.ophe.manifest.ManifestConfig;
 
 @Mixin(EnderDragonFight.class)
 public abstract class EnderDragonFightMixin {
@@ -14,7 +15,10 @@ public abstract class EnderDragonFightMixin {
     @Expression("this.previouslyKilled")
     @ModifyExpressionValue(method = "dragonKilled", at = @At("MIXINEXTRAS:EXPRESSION"))
     private boolean manifest$dragonEgg(boolean original) {
-        return false;
+        if (ManifestConfig.alwaysDragonEgg) {
+            return false;
+        }
+        return original;
     }
 
 }

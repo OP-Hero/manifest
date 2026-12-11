@@ -1,7 +1,7 @@
 package ro.ophe.manifest;
 
 import net.fabricmc.api.ModInitializer;
-
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.util.Identifier;
 
 import org.slf4j.Logger;
@@ -14,7 +14,9 @@ public class Manifest implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ManifestConfig.HANDLER.load();
 
+		ServerLifecycleEvents.SERVER_STOPPING.register(server ->  ManifestConfig.HANDLER.save());
 	}
 
 	public static Identifier id(String path) {

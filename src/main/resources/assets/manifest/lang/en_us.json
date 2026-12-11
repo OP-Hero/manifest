@@ -1,0 +1,7 @@
+{
+  "manifest.config.category": "Manifest",
+  "manifest.config.overrides": "Overrides",
+  "manifest.config.overrides.desc": "Changes vanilla behaviour",
+  "manifest.config.overrides.dragon_egg": "Always Dragon Egg",
+  "manifest.config.overrides.dragon_egg.desc": "With this enabled the Ender Dragon will always drop the Dragon Egg after defeating."
+}
