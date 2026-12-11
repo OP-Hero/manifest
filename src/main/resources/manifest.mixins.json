@@ -1,0 +1,18 @@
+{
+	"required": true,
+	"package": "ro.ophe.manifest.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"durability.AnvilScreenHandlerMixin",
+		"durability.ArmadilloEntityMixin",
+		"durability.CreeperEntityMixin",
+		"durability.ItemStackMixin",
+		"durability.SetDamageLootFunctionMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

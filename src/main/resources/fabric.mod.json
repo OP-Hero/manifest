@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "manifest",
+	"version": "${version}",
+	"name": "manifest",
+	"description": "This is the manifest.",
+	"authors": [
+		"§kOP_Hero"
+	],
+	"license": "MIT NON-AI",
+	"icon": "assets/manifest/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"ro.ophe.manifest.Manifest"
+		],
+		"fabric-datagen": [
+			"ro.ophe.manifest.ManifestDataGenerator"
+		]
+	},
+	"mixins": [
+		"manifest.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
