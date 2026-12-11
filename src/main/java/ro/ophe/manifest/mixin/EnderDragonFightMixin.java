@@ -1,0 +1,20 @@
+package ro.ophe.manifest.mixin;
+
+import com.llamalad7.mixinextras.expression.Definition;
+import com.llamalad7.mixinextras.expression.Expression;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import net.minecraft.entity.boss.dragon.EnderDragonFight;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+@Mixin(EnderDragonFight.class)
+public abstract class EnderDragonFightMixin {
+
+    @Definition(id = "previouslyKilled", field = "Lnet/minecraft/entity/boss/dragon/EnderDragonFight;previouslyKilled:Z")
+    @Expression("this.previouslyKilled")
+    @ModifyExpressionValue(method = "dragonKilled", at = @At("MIXINEXTRAS:EXPRESSION"))
+    private boolean manifest$dragonEgg(boolean original) {
+        return false;
+    }
+
+}

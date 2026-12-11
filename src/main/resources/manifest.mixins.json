@@ -3,6 +3,7 @@
 	"package": "ro.ophe.manifest.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
+		"EnderDragonFightMixin",
 		"durability.AnvilScreenHandlerMixin",
 		"durability.ArmadilloEntityMixin",
 		"durability.CreeperEntityMixin",
@@ -14,5 +15,8 @@
 	},
 	"overwrites": {
 		"requireAnnotations": true
+	},
+	"mixinextras":{
+		"minVersion": "0.5.0"
 	}
 }

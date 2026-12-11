@@ -3,7 +3,7 @@
 	"id": "manifest",
 	"version": "${version}",
 	"name": "manifest",
-	"description": "This is the manifest.",
+	"description": "This is the manifest.\n§kA mod about gaining §4§kpower§r§k at the cost of your §5§ksoul§r§k.",
 	"authors": [
 		"§kOP_Hero"
 	],
