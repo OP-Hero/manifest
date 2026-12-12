@@ -1,11 +1,16 @@
 package ro.ophe.manifest;
 
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.minecraft.resource.ResourceManager;
+import net.minecraft.resource.ResourceType;
+import net.minecraft.resource.SynchronousResourceReloader;
 import net.minecraft.util.Identifier;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import ro.ophe.manifest.config.ManifestConfig;
+import ro.ophe.manifest.event.ManifestEventListener;
 
 public class Manifest implements ModInitializer {
 	public static final String MOD_ID = "manifest";
@@ -14,9 +19,14 @@ public class Manifest implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		ManifestConfig.HANDLER.load();
+		ManifestConfig.load();
 
-		ServerLifecycleEvents.SERVER_STOPPING.register(server ->  ManifestConfig.HANDLER.save());
+		ResourceLoader.get(ResourceType.SERVER_DATA).registerReloader(id("on_load"), new SynchronousResourceReloader() {
+			@Override
+			public void reload(ResourceManager manager) {
+				ManifestEventListener.onServerDataReload(manager);
+			}
+		});
 	}
 
 	public static Identifier id(String path) {

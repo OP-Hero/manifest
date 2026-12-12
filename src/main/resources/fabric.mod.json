@@ -16,9 +16,6 @@
 		],
 		"fabric-datagen": [
 			"ro.ophe.manifest.ManifestDataGenerator"
-		],
-		"modmenu":[
-			"ro.ophe.manifest.ManifestConfig"
 		]
 	},
 	"mixins": [
@@ -28,7 +25,6 @@
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~1.21.11",
 		"java": ">=21",
-		"fabric-api": "*",
-		"yet_another_config_lib_v3": ">=3.8.1"
+		"fabric-api": "*"
 	}
 }
