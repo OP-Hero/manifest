@@ -3,12 +3,7 @@
 	"package": "ro.ophe.manifest.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
-		"EnderDragonFightMixin",
-		"durability.AnvilScreenHandlerMixin",
-		"durability.ArmadilloEntityMixin",
-		"durability.CreeperEntityMixin",
-		"durability.ItemStackMixin",
-		"durability.SetDamageLootFunctionMixin"
+		"EnderDragonFightMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
