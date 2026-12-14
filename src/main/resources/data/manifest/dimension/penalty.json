@@ -1,0 +1,12 @@
+{
+    "type": "manifest:penalty",
+    "generator": {
+        "type": "minecraft:noise",
+        "biome_source": {
+            "type": "minecraft:fixed",
+            "preset": "minecraft:overworld",
+            "biome": "manifest:penalty"
+        },
+        "settings": "manifest:penalty"
+    }
+}

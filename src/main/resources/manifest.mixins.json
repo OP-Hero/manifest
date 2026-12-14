@@ -11,7 +11,7 @@
 	"overwrites": {
 		"requireAnnotations": true
 	},
-	"mixinextras":{
+	"mixinextras": {
 		"minVersion": "0.5.0"
 	}
 }
