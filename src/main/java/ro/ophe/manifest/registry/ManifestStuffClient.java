@@ -1,4 +1,4 @@
-package ro.ophe.manifest.stuff;
+package ro.ophe.manifest.registry;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;

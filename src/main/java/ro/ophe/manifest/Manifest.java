@@ -12,7 +12,7 @@ import org.slf4j.LoggerFactory;
 import ro.ophe.manifest.config.ManifestConfig;
 import ro.ophe.manifest.event.ManifestEventListener;
 import ro.ophe.manifest.registry.ManifestBlocks;
-import ro.ophe.manifest.stuff.ManifestStuff;
+import ro.ophe.manifest.registry.ManifestStuff;
 
 public class Manifest implements ModInitializer {
 	public static final String MOD_ID = "manifest";

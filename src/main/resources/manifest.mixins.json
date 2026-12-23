@@ -1,17 +1,18 @@
 {
-	"required": true,
-	"package": "ro.ophe.manifest.mixin",
-	"compatibilityLevel": "JAVA_21",
-	"mixins": [
-		"EnderDragonFightMixin"
-	],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
-	},
-	"mixinextras": {
-		"minVersion": "0.5.0"
+  "required": true,
+  "package": "ro.ophe.manifest.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "EnderDragonFightMixin",
+    "LivingEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "mixinextras": {
+    "minVersion": "0.5.0"
 	}
 }

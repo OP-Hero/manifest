@@ -1,11 +1,10 @@
-package ro.ophe.manifest.stuff;
+package ro.ophe.manifest.registry;
 
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import ro.ophe.manifest.Manifest;
-import ro.ophe.manifest.registry.ManifestBlocks;
 import ro.ophe.manifest.stuff.block.entity.ObeliskBlockEntity;
 
 public class ManifestStuff {

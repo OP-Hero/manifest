@@ -1,4 +1,4 @@
-package ro.ophe.manifest.stuff;
+package ro.ophe.manifest.registry;
 
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;

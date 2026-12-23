@@ -15,10 +15,10 @@
 			"ro.ophe.manifest.Manifest"
 		],
 		"fabric-datagen": [
-			"ro.ophe.manifest.ManifestDataGenerator"
+			"ro.ophe.manifest.datagen.ManifestDataGenerator"
 		],
 		"client": [
-			"ro.ophe.manifest.stuff.ManifestStuffClient"
+			"ro.ophe.manifest.registry.ManifestStuffClient"
 		]
 	},
 	"mixins": [
