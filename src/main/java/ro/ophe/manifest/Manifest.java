@@ -11,6 +11,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ro.ophe.manifest.config.ManifestConfig;
 import ro.ophe.manifest.event.ManifestEventListener;
+import ro.ophe.manifest.registry.ManifestBlocks;
+import ro.ophe.manifest.stuff.ManifestStuff;
 
 public class Manifest implements ModInitializer {
 	public static final String MOD_ID = "manifest";
@@ -27,6 +29,9 @@ public class Manifest implements ModInitializer {
 				ManifestEventListener.onServerDataReload(manager);
 			}
 		});
+
+		ManifestBlocks.init();
+		ManifestStuff.init();
 	}
 
 	public static Identifier id(String path) {

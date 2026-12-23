@@ -16,6 +16,9 @@
 		],
 		"fabric-datagen": [
 			"ro.ophe.manifest.ManifestDataGenerator"
+		],
+		"client": [
+			"ro.ophe.manifest.stuff.ManifestStuffClient"
 		]
 	},
 	"mixins": [
