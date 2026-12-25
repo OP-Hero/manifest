@@ -7,7 +7,9 @@ import net.minecraft.item.ItemUsageContext;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import ro.ophe.manifest.enums.TripleBlockThird;
 import ro.ophe.manifest.registry.ManifestBlocks;
+import ro.ophe.manifest.stuff.block.ObeliskBlock;
 
 public class ChiselItem extends Item {
     public ChiselItem(Settings settings) {
@@ -34,8 +36,8 @@ public class ChiselItem extends Item {
 
                 if (world.getBlockState(bottom).isOf(Blocks.OBSIDIAN) && world.getBlockState(middle).isOf(Blocks.OBSIDIAN) && world.getBlockState(top).isOf(Blocks.OBSIDIAN)) {
                     world.setBlockState(bottom, ManifestBlocks.OBELISK.getDefaultState(), Block.NOTIFY_ALL);
-                    world.setBlockState(middle, Blocks.AIR.getDefaultState(), Block.NOTIFY_ALL);
-                    world.setBlockState(top, Blocks.AIR.getDefaultState(), Block.NOTIFY_ALL);
+                    world.setBlockState(middle, ManifestBlocks.OBELISK.getDefaultState().with(ObeliskBlock.THIRD, TripleBlockThird.CENTER), Block.NOTIFY_ALL);
+                    world.setBlockState(top, ManifestBlocks.OBELISK.getDefaultState().with(ObeliskBlock.THIRD, TripleBlockThird.UPPER), Block.NOTIFY_ALL);
                 }
             }
         }
