@@ -3,6 +3,7 @@ package ro.ophe.manifest.stuff.block.entity;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.*;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
 import ro.ophe.manifest.registry.ManifestStuff;
 
 import java.util.List;
@@ -16,5 +17,9 @@ public class ObeliskBlockEntity extends BlockEntity implements BeamEmitter {
 
     public List<BeamEmitter.BeamSegment> getBeamSegments() {
         return this.beamSegments;
+    }
+
+    public static void tick(World world, BlockPos pos, BlockState state, ObeliskBlockEntity blockEntity) {
+         //TODO: make it break all blocks above the obelisk top (doing when crecher pushes the beam)
     }
 }

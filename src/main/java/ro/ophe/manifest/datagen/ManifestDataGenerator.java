@@ -12,6 +12,7 @@ public class ManifestDataGenerator implements DataGeneratorEntrypoint {
 
         pack.addProvider(ManifestEnchantmentGenerator::new);
         pack.addProvider(ManifestItemTagGenerator::new);
+        pack.addProvider(ManifestModelGenerator::new);
     }
 
     @Override
