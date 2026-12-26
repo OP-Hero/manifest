@@ -36,7 +36,7 @@ public class ObeliskBlock extends BlockWithEntity {
         );
     }
 
-    //this function is a by google's butt ai modified copy of the door code (all the multiblock thingies are copied from the door but this one is ai code because i cbfa to figure this boring thing out instead of doing something fun like literally anything else in this mod so i left a mark on it)
+    //this function is a by google's ass ai modified copy of the door code (all the multiblock thingies are copied from the door but this one is ai code because i cbfa to figure this boring thing out instead of doing something fun like literally anything else in this mod so i left a mark on it)
     @Override
     protected BlockState getStateForNeighborUpdate(
             BlockState state,
