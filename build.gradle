@@ -9,6 +9,10 @@ repositories {
 	}
 }
 
+loom {
+	accessWidenerPath = file("src/main/resources/manifest.accesswidener")
+}
+
 fabricApi {
 	configureDataGeneration {
 		client = true

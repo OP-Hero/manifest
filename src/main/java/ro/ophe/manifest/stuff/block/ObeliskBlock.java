@@ -79,7 +79,6 @@ public class ObeliskBlock extends BlockWithEntity {
         return CODEC;
     }
 
-
     @Override
     public @Nullable BlockEntity createBlockEntity(BlockPos pos, BlockState state) {
         return new ObeliskBlockEntity(pos, state);
@@ -88,7 +87,12 @@ public class ObeliskBlock extends BlockWithEntity {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World world, BlockState state, BlockEntityType<T> type) {
-        return validateTicker(type, ManifestStuff.OBELISK_BLOCK_ENTITY_BLOCK_ENTITY_TYPE, ObeliskBlockEntity::tick);
+        if (state.get(THIRD) != TripleBlockThird.UPPER) {
+            return null;
+        }
+
+        return validateTicker(type, ManifestStuff.OBELISK_BLOCK_ENTITY_BLOCK_ENTITY_TYPE,
+                world.isClient() ? ObeliskBlockEntity::clientTick : ObeliskBlockEntity::tick);
     }
 
     @Override
