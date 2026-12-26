@@ -14,14 +14,19 @@ import ro.ophe.manifest.enums.TripleBlockThird;
 import ro.ophe.manifest.registry.ManifestStuff;
 import ro.ophe.manifest.stuff.block.ObeliskBlock;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ObeliskBlockEntity extends BlockEntity {
     private static final DustColorTransitionParticleEffect SPIRAL_DUST =
-            new DustColorTransitionParticleEffect(0xFF1A3C, 0x9B1CFF, 1.4F);
-    private static final DustParticleEffect MIST_DUST = new DustParticleEffect(0x3A0A4A, 2.5F);
-    private static final DustParticleEffect PUFF_DUST = new DustParticleEffect(0xC8142E, 4.0F);
+            new DustColorTransitionParticleEffect(0xFF004F, 0x66001F, 1.4F);
+    private static final DustParticleEffect MIST_DUST = new DustParticleEffect(0x40001A, 2.5F);
+    private static final DustParticleEffect PUFF_DUST = new DustParticleEffect(0xFF004F, 4.0F);
 
     public static final float BEAM_BASE_Y = 1.0F;
-    public static final float VORTEX_HEIGHT = 64.0F;
+    public static final int VORTEX_Y = 1000;
+    public static final float VORTEX_SCALE = 20.0F;
+    public static final float VORTEX_MIN_DISTANCE = 6.0F * VORTEX_SCALE;
 
     public ObeliskBlockEntity(BlockPos pos, BlockState state) {
         super(ManifestStuff.OBELISK_BLOCK_ENTITY_BLOCK_ENTITY_TYPE, pos, state);
@@ -74,13 +79,12 @@ public class ObeliskBlockEntity extends BlockEntity {
                     0.0, 0.02, 0.0);
         }
 
-        double vortexY = Math.min(pos.getY() + VORTEX_HEIGHT, world.getTopYInclusive() - 2.0);
-        if (vortexY - pos.getY() > 6.0 && random.nextInt(3) == 0) {
+        if (VORTEX_Y - pos.getY() > VORTEX_MIN_DISTANCE && random.nextInt(3) == 0) {
             double a = random.nextDouble() * MathHelper.TAU;
-            double r = 4.0 + random.nextDouble() * 11.0;
+            double r = (8.0 + random.nextDouble() * 22.0) * VORTEX_SCALE;
             double px = cx + Math.cos(a) * r;
             double pz = cz + Math.sin(a) * r;
-            double py = vortexY - 1.5 - random.nextDouble() * 3.0;
+            double py = VORTEX_Y - (1.5 + random.nextDouble() * 3.0) * VORTEX_SCALE;
             for (int i = 0; i < 4; i++) {
                 world.addImportantParticleClient(PUFF_DUST,
                         px + random.nextGaussian() * 0.6, py + random.nextGaussian() * 0.4, pz + random.nextGaussian() * 0.6,
@@ -100,5 +104,27 @@ public class ObeliskBlockEntity extends BlockEntity {
                  }
              }
          }
+
+        List<BlockPos> obelisks = world.getAttachedOrElse(ManifestStuff.OBELISKS, List.of());
+        if (!obelisks.contains(pos)) {
+            List<BlockPos> updated = new ArrayList<>(obelisks);
+            updated.add(pos.toImmutable());
+            world.setAttached(ManifestStuff.OBELISKS, List.copyOf(updated));
+        }
+    }
+
+    @Override
+    public void onBlockReplaced(BlockPos pos, BlockState oldState) {
+        super.onBlockReplaced(pos, oldState);
+        if (world == null || world.isClient()) {
+            return;
+        }
+
+        List<BlockPos> obelisks = world.getAttachedOrElse(ManifestStuff.OBELISKS, List.of());
+        if (obelisks.contains(pos)) {
+            List<BlockPos> updated = new ArrayList<>(obelisks);
+            updated.remove(pos);
+            world.setAttached(ManifestStuff.OBELISKS, List.copyOf(updated));
+        }
     }
 }
