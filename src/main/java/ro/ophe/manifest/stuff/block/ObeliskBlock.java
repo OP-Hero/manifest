@@ -1,19 +1,20 @@
 package ro.ophe.manifest.stuff.block;
 
 import com.mojang.serialization.MapCodec;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.BlockWithEntity;
-import net.minecraft.block.Blocks;
+import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityTicker;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.EnumProperty;
+import net.minecraft.util.function.BooleanBiFunction;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.random.Random;
+import net.minecraft.util.shape.VoxelShape;
+import net.minecraft.util.shape.VoxelShapes;
+import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldView;
 import net.minecraft.world.tick.ScheduledTickView;
@@ -22,18 +23,46 @@ import ro.ophe.manifest.enums.TripleBlockThird;
 import ro.ophe.manifest.registry.ManifestStuff;
 import ro.ophe.manifest.stuff.block.entity.ObeliskBlockEntity;
 
+import java.util.stream.Stream;
+
 public class ObeliskBlock extends BlockWithEntity {
     public static final MapCodec<ObeliskBlock> CODEC = createCodec(ObeliskBlock::new);
 
     public static final EnumProperty<TripleBlockThird> THIRD = EnumProperty.of("third", TripleBlockThird.class);
 
+    private static final VoxelShape LOWER_SHAPE = combineShapes(
+            Block.createCuboidShape(0, 7, 0, 16, 16, 16),
+            Block.createCuboidShape(1, 6, 1, 15, 7, 15),
+            Block.createCuboidShape(2, 5, 2, 14, 6, 14),
+            Block.createCuboidShape(3, 4, 3, 13, 5, 13),
+            Block.createCuboidShape(4, 3, 4, 12, 4, 12),
+            Block.createCuboidShape(5, 2, 5, 11, 3, 11),
+            Block.createCuboidShape(6, 1, 6, 10, 2, 10),
+            Block.createCuboidShape(7, 0, 7, 9, 1, 9)
+    );
+
+    private static final VoxelShape CENTER_SHAPE = Block.createCubeShape(16);
+
+    private static final VoxelShape UPPER_SHAPE = combineShapes(
+            Block.createCuboidShape(0, 0, 0, 16, 9, 16),
+            Block.createCuboidShape(1, 9, 1, 15, 10, 15),
+            Block.createCuboidShape(2, 10, 2, 14, 11, 14),
+            Block.createCuboidShape(3, 11, 3, 13, 12, 13),
+            Block.createCuboidShape(4, 12, 4, 12, 13, 12),
+            Block.createCuboidShape(5, 13, 5, 11, 14, 11),
+            Block.createCuboidShape(6, 14, 6, 10, 15, 10),
+            Block.createCuboidShape(7, 15, 7, 9, 16, 9)
+    );
+
+    private static VoxelShape combineShapes(VoxelShape... shapes) {
+        return Stream.of(shapes)
+                .reduce((v1, v2) -> VoxelShapes.combineAndSimplify(v1, v2, BooleanBiFunction.OR))
+                .orElse(VoxelShapes.empty());
+    }
+
     public ObeliskBlock(Settings settings) {
         super(settings);
-        this.setDefaultState(
-                this.stateManager
-                        .getDefaultState()
-                        .with(THIRD, TripleBlockThird.LOWER)
-        );
+        this.setDefaultState(getDefaultState().with(THIRD, TripleBlockThird.LOWER));
     }
 
     //this function is a by google's ass ai modified copy of the door code (all the multiblock thingies are copied from the door but this one is ai code because i cbfa to figure this boring thing out instead of doing something fun like literally anything else in this mod so i left a mark on it)
@@ -110,5 +139,10 @@ public class ObeliskBlock extends BlockWithEntity {
     @Override
     protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
         builder.add(THIRD);
+    }
+
+    @Override
+    protected VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
+        return state.get(THIRD) == TripleBlockThird.UPPER ? UPPER_SHAPE : (state.get(THIRD) == TripleBlockThird.CENTER ? CENTER_SHAPE : LOWER_SHAPE);
     }
 }
