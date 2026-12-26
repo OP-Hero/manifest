@@ -9,4 +9,5 @@ public class ObeliskBlockEntityRenderState extends BlockEntityRenderState {
     public boolean hasBeam;
     public float time;
     public int beamHeight;
+    public float beamThickness;
 }

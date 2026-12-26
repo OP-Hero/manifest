@@ -6,6 +6,10 @@
     "EnderDragonFightMixin",
     "LivingEntityMixin"
   ],
+  "client": [
+    "GameRendererMixin",
+    "WorldRendererMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },
