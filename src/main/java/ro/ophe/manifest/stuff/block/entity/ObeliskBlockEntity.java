@@ -1,6 +1,7 @@
 package ro.ophe.manifest.stuff.block.entity;
 
 import net.minecraft.block.BlockState;
+import net.minecraft.block.Blocks;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.particle.DustColorTransitionParticleEffect;
 import net.minecraft.particle.DustParticleEffect;
@@ -9,7 +10,9 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
+import ro.ophe.manifest.enums.TripleBlockThird;
 import ro.ophe.manifest.registry.ManifestStuff;
+import ro.ophe.manifest.stuff.block.ObeliskBlock;
 
 public class ObeliskBlockEntity extends BlockEntity {
     private static final DustColorTransitionParticleEffect SPIRAL_DUST =
@@ -87,6 +90,15 @@ public class ObeliskBlockEntity extends BlockEntity {
     }
 
     public static void tick(World world, BlockPos pos, BlockState state, ObeliskBlockEntity blockEntity) {
-         //TODO: make it break all blocks above the obelisk top (doing when crecher pushes the beam)
+         if (!world.isClient()) {
+             if (state.get(ObeliskBlock.THIRD) == TripleBlockThird.UPPER) {
+                 BlockPos curry = pos.up();
+
+                 while (world.isInHeightLimit(curry.getY())) {
+                     world.setBlockState(curry, Blocks.AIR.getDefaultState());
+                     curry = curry.up();
+                 }
+             }
+         }
     }
 }

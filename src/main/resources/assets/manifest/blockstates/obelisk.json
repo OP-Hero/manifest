@@ -1,0 +1,13 @@
+{
+	"variants": {
+		"third=lower": {
+			"model": "manifest:block/obelisk_bottom"
+		},
+		"third=center": {
+			"model": "manifest:block/obelisk_center"
+		},
+		"third=upper": {
+			"model": "manifest:block/obelisk_top"
+		}
+	}
+}
